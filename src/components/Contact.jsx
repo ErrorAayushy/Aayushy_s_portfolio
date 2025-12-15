@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import SocialVerification from './SocialVerification';
 
-console.log("VITE_API_BASE =", import.meta.env.VITE_API_BASE);
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 const Contact = () => {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -13,10 +13,7 @@ const Contact = () => {
         setStatus('sending');
 
         try {
-            // Check if we are in dev (localhost) or prod
-            const apiUrl = `${import.meta.env.VITE_API_BASE}/api/contact`;
-
-            const response = await fetch(apiUrl, {
+            const response = await fetch(`${API_BASE}/api/contact`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData)
@@ -30,6 +27,7 @@ const Contact = () => {
                 setStatus('error');
             }
         } catch (error) {
+            console.error(error);
             setStatus('error');
         }
     };
@@ -45,6 +43,7 @@ const Contact = () => {
                 >
                     Get In Touch
                 </motion.h2>
+
                 <div className="contact-wrapper">
                     <motion.div
                         className="contact-info"
@@ -53,8 +52,7 @@ const Contact = () => {
                         viewport={{ once: true }}
                     >
                         <h3>Let's talk about your project</h3>
-                        <p>I'm available for freelance work. Connect with me via email or social media.</p>
-
+                        <p>I'm available for freelance work.</p>
                         <SocialVerification />
                     </motion.div>
 
@@ -65,38 +63,36 @@ const Contact = () => {
                         viewport={{ once: true }}
                         onSubmit={handleSubmit}
                     >
-                        <div className="form-group">
-                            <input
-                                type="text"
-                                placeholder="Your Name"
-                                required
-                                value={formData.name}
-                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <input
-                                type="email"
-                                placeholder="Your Email"
-                                required
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            />
-                        </div>
-                        <div className="form-group">
-                            <textarea
-                                placeholder="Your Message"
-                                rows="5"
-                                required
-                                value={formData.message}
-                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            ></textarea>
-                        </div>
-                        <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-                            {status === 'sending' ? 'Sending...' : 'Send Message'}
+                        <input
+                            type="text"
+                            placeholder="Your Name"
+                            required
+                            value={formData.name}
+                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        />
+
+                        <input
+                            type="email"
+                            placeholder="Your Email"
+                            required
+                            value={formData.email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        />
+
+                        <textarea
+                            placeholder="Your Message"
+                            rows="5"
+                            required
+                            value={formData.message}
+                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        />
+
+                        <button type="submit" disabled={status === 'sending'}>
+                            {status === 'sending' ? 'Sending…' : 'Send Message'}
                         </button>
-                        {status === 'success' && <p className="success-msg" style={{ color: '#4caf50', marginTop: '10px' }}>Message sent successfully!</p>}
-                        {status === 'error' && <p className="error-msg" style={{ color: '#f44336', marginTop: '10px' }}>Something went wrong. Please try again.</p>}
+
+                        {status === 'success' && <p style={{ color: 'green' }}>Message sent successfully!</p>}
+                        {status === 'error' && <p style={{ color: 'red' }}>Something went wrong. Please try again.</p>}
                     </motion.form>
                 </div>
             </div>
