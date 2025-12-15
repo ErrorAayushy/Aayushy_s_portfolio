@@ -26,8 +26,7 @@ const Contact = () => {
             } else {
                 setStatus('error');
             }
-        } catch (error) {
-            console.error(error);
+        } catch {
             setStatus('error');
         }
     };
@@ -63,36 +62,50 @@ const Contact = () => {
                         viewport={{ once: true }}
                         onSubmit={handleSubmit}
                     >
-                        <input
-                            type="text"
-                            placeholder="Your Name"
-                            required
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        />
+                        <div className="form-group">
+                            <input
+                                type="text"
+                                placeholder="Your Name"
+                                required
+                                value={formData.name}
+                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                            />
+                        </div>
 
-                        <input
-                            type="email"
-                            placeholder="Your Email"
-                            required
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        />
+                        <div className="form-group">
+                            <input
+                                type="email"
+                                placeholder="Your Email"
+                                required
+                                value={formData.email}
+                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            />
+                        </div>
 
-                        <textarea
-                            placeholder="Your Message"
-                            rows="5"
-                            required
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        />
+                        <div className="form-group">
+                            <textarea
+                                placeholder="Your Message"
+                                rows="5"
+                                required
+                                value={formData.message}
+                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                            />
+                        </div>
 
-                        <button type="submit" disabled={status === 'sending'}>
+                        <button
+                            type="submit"
+                            className="btn btn-primary"
+                            disabled={status === 'sending'}
+                        >
                             {status === 'sending' ? 'Sending…' : 'Send Message'}
                         </button>
 
-                        {status === 'success' && <p style={{ color: 'green' }}>Message sent successfully!</p>}
-                        {status === 'error' && <p style={{ color: 'red' }}>Something went wrong. Please try again.</p>}
+                        {status === 'success' && (
+                            <p className="success-msg">Message sent successfully!</p>
+                        )}
+                        {status === 'error' && (
+                            <p className="error-msg">Something went wrong. Please try again.</p>
+                        )}
                     </motion.form>
                 </div>
             </div>
