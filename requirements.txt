@@ -1,0 +1,7 @@
+flask
+flask-cors
+flask-sqlalchemy
+flask-limiter
+flask-talisman
+python-dotenv
+gunicorn
