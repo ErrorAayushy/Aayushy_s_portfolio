@@ -9,6 +9,9 @@ venv/
 node_modules/
 dist/
 
+# App data
+backend/data/
+
 # OS
 .DS_Store
 Thumbs.db
